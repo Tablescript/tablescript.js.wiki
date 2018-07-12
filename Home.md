@@ -4,9 +4,20 @@ Tablescript is a simple scripting language with built-in support for random cont
 
 The language grew out of a desire to have more random content more readily available when running role-playing games. For instance, it's jarring to the players and the narrative when the characters decide to visit a town that the GM hadn't prepared. With Tablescript (and a random town generation script), a GM can quickly produce enough narrative colour to maintain the illusion that the game world is alive and complete.
 
-# General Concept
+# General Concepts
 
 Tablescript has standard types (number, string, boolean, object, array, undefined), first class functions, and first class tables.
+
+A simple script might look like this:
+
+```
+join_and_capitalize = fn(words) { words.map(fn(w) { w.capitalize() }).join(' ') }
+system.print(join_and_capitalize(['green', 'dragon', 'inn']))
+
+>> "Green Dragon Inn"
+```
+
+(Tablescript has several built-in functions that live in the `system` object. `print()` is one of them.)
 
 A simple table might look like this:
 
@@ -23,9 +34,36 @@ To use the table, call it like a function:
 
 ```
 system.print(treasure())
+
+>> "magic sword"
 ```
 
-(Tablescript has several built-in functions that live in the `system` object.)
+You can make complex tables by adding scripting elements:
+
+```
+potions = table {
+  'healing'
+  'super healing'
+  'super duper healing'
+  'useless'
+}
+
+treasure = table {
+  3d6 * 10 + 'gp'
+  'magic ' + system.choose(['sword', 'dagger', 'beans'])
+  potions() + ' potion'
+}
+```
+
+Tables can also have entries with different probabilities:
+
+```
+wandering_monsters = table {
+  1-5: 'goblins'
+  6-9: 'orcs'
+  10: 'ogre'
+}
+```
 
 # History
 
