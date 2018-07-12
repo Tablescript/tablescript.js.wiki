@@ -65,6 +65,28 @@ wandering_monsters = table {
 }
 ```
 
+Tablescript has only expressions - no statements. Every expression evaluates to a value. If/else expressions are evaluated the same way math is:
+
+```
+bonus = if (character.class == 'fighter') {
+  4
+} else {
+  2
+}
+```
+
+Functions automatically return the last value - there is no `return` statement:
+
+```
+calculate_bonus = fn (class) {
+  if (class == 'fighter') {
+    4
+  } else {
+    2
+  }
+}
+```
+
 # History
 
 I first wrote [Tablescript in C++](https://github.com/jamiehale/tablescript). It was large (~10k lines) and terrible. Then I discovered Ruby and built [Tablescript.rb](https://github.com/jamiehale/tablescript.rb) in 756 lines. It served the purpose, but was just a DSL and scripts needed to conform to Ruby structures.
