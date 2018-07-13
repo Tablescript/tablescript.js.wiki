@@ -57,6 +57,7 @@ Numbers get converted to strings when adding to strings:
 system.print(99 + ' bottles of ale on the wall')
 
 >> 99 bottles of ale on the wall
+```
 
 Strings can be multiplied:
 
