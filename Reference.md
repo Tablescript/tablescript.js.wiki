@@ -51,6 +51,13 @@ system.print(first_name + ' ' + last_name)
 >> Joe Schmoe
 ```
 
+Numbers get converted to strings when adding to strings:
+
+```
+system.print(99 + ' bottles of ale on the wall')
+
+>> 99 bottles of ale on the wall
+
 Strings can be multiplied:
 
 ```
@@ -59,13 +66,43 @@ system.print('sneak attack ' * 3)
 >> sneak attack sneak attack sneak attack
 ```
 
-Strings can be split into arrays:
+Strings have a variety of build-in methods too:
 
 ```
 name = 'Joe Schmoe'
 system.print(name.split(' '))
 
 >> ["Joe","Schmoe"]
+
+system.print(name.startsWith('Joe'))
+
+>> true
+
+system.print(name.endsWith('DiMaggio'))
+
+>> false
+
+system.print(name.indexOf('S'))
+
+>> 4
+
+system.print(name.includes('ch'))
+
+>> true
+
+system.print(name.slice(4))
+
+>> Schmoe
+
+system.print(name.slice(4, 7))
+
+>> Sch
+
+system.print('*' + '   Padded   '.trim() + '*')
+# .trimLeft()
+# .trimRight()
+
+>> *Padded*
 ```
 
 ## Number
