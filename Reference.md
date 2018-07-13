@@ -2,6 +2,72 @@
 
 ## String
 
+String work like most other languages. Single quotes or double quotes, whatever you like. Fair warning though: when string interpolation gets implemented it will likely use double quotes.
+
+```
+name = 'Joe Schmoe'
+class = "fighter"
+```
+
+Strings have lengths:
+
+```
+system.print(name.length)
+
+>> 10
+```
+
+Strings can be indexed (starting with 0):
+
+```
+system.print(name[0])
+
+>> J
+```
+
+Strings can be reverse-indexed (starting with -1):
+
+```
+system.print(name[-1])
+
+>> e
+```
+
+Strings indexed beyond the bounds are undefined:
+
+```
+system.print(name[100])
+
+>> undefined
+```
+
+Strings can be concatenated:
+
+```
+first_name = 'Joe'
+last_name = 'Schmoe'
+system.print(first_name + ' ' + last_name)
+
+>> Joe Schmoe
+```
+
+Strings can be multiplied:
+
+```
+system.print('sneak attack ' * 3)
+
+>> sneak attack sneak attack sneak attack
+```
+
+Strings can be split into arrays:
+
+```
+name = 'Joe Schmoe'
+system.print(name.split(' '))
+
+>> ["Joe","Schmoe"]
+```
+
 ## Number
 
 ## Boolean
