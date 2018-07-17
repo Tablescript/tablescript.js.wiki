@@ -2,7 +2,7 @@
 
 ## String
 
-String work like most other languages. Single quotes or double quotes, whatever you like. Fair warning though: when string interpolation gets implemented it will likely use double quotes.
+String work like most other languages. Single quotes or double quotes, whatever you like. Double-quoted strings use interpolation (see below) and so if performance is a concern, stick to single-quoted strings when possible.
 
 ```
 name = 'Joe Schmoe'
@@ -105,6 +105,37 @@ system.print('*' + '   Padded   '.trim() + '*')
 
 >> *Padded*
 ```
+
+### String Interpolation
+
+Double-quoted strings are treated as templates and anything inside `#{` and `}` is evaluated as a (mostly) standard expression.
+
+```
+strength = 16
+system.print("Strength: #{strength}")
+
+>> Strength: 16
+
+system.print("Treasure: #{3d6 * 10}gp")
+
+>> Treasure: 140gp
+
+treasure = table {
+  'candy'
+  'a sword'
+  'a potion'
+  'a rock'
+}
+system.print("Treasure: #{treasure()}")
+
+>> Treasure: a sword
+
+system.print("Treasure: #{3d6 * 10}gp and {2d10 * 100}sp")
+
+>> Treasure: 80gp and 1300sp
+```
+
+Template string expressions cannot include assignments or function or table definitions.
 
 ## Number
 
